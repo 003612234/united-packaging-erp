@@ -1,0 +1,5 @@
+data/erp_db.json
+data/*.tmp
+*.exe
+*.log
+.DS_Store

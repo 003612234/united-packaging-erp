@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>United Packaging Industries — Smart Factory ERP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+  <div id="modeBanner" class="hidden" style="background:#0f766e;color:#fff;padding:6px 16px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <span>🌐 <strong>GitHub Pages Cloud Demo Mode</strong> — Full ERP running in your browser with your actual Opening Stock (`69,651 kg` Reels + 6 Stock Sheets).</span>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="window.UpiStandaloneApi && window.UpiStandaloneApi.resetDemo()">Reset Demo Data</button>
+  </div>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="login-wrapper">
+    <div class="login-card">
+      <div class="brand-header">
+        <div class="brand-badge">UPI</div>
+        <div>
+          <h1>United Packaging Industries</h1>
+          <p class="muted">Corrugated Box Manufacturing &amp; Stock Automation</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="stack-form">
+        <label>
+          <span>Username / Operator ID</span>
+          <input type="text" id="loginUser" placeholder="e.g. owner, prodhead, corrugation, stock" required />
+        </label>
+        <label>
+          <span>PIN / Password</span>
+          <input type="password" id="loginPin" placeholder="Enter PIN" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-lg">Login to Factory Panel</button>
+      </form>
+
+      <div class="quick-login-box">
+        <div class="quick-title">Quick Role Demo Login (1-Tap Test)</div>
+        <div id="quickRoles" class="quick-roles-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP VIEW -->
+  <div id="appView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-badge sm">UPI</span>
+        <div>
+          <div class="topbar-title">United Packaging ERP</div>
+          <div id="userBadge" class="topbar-sub"></div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnRefresh" class="btn btn-ghost">↻ Refresh</button>
+        <button id="btnExportExcel" class="btn btn-success hidden">⬇ Export Excel (.xlsx)</button>
+        <button id="btnLogout" class="btn btn-danger-outline">Logout</button>
+      </div>
+    </header>
+
+    <!-- LIVE PROGRESS STRIP (Shown to all users) -->
+    <section class="progress-strip" id="progressStrip"></section>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="nav-tabs" id="navTabs"></nav>
+
+    <!-- ACTIVE WORKSPACE -->
+    <main class="container" id="mainContent"></main>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Modal</h3>
+        <button id="modalClose" class="btn btn-ghost">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="standalone-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
